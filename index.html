@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Alert: LOVE DETECTED</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CẤU HÌNH CƠ BẢN --- */
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #000;
+        font-family: "Share Tech Mono", monospace;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #0f0;
+      }
+
+      /* --- MÀN 1: TERMINAL & MÀN 2: THẨM VẤN --- */
+      .screen-layer {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+        z-index: 100;
+        transition: opacity 1s;
+      }
+
+      #terminal-content {
+        width: 80%;
+        max-width: 600px;
+        text-align: left;
+      }
+      .command {
+        margin-bottom: 5px;
+        opacity: 1;
+        text-shadow: 0 0 5px #0f0;
+      }
+
+      .shake {
+        animation: shake-anim 0.5s;
+      }
+      @keyframes shake-anim {
+        0% {
+          transform: translate(1px, 1px) rotate(0deg);
+        }
+        10% {
+          transform: translate(-1px, -2px) rotate(-1deg);
+        }
+        20% {
+          transform: translate(-3px, 0px) rotate(1deg);
+        }
+        30% {
+          transform: translate(3px, 2px) rotate(0deg);
+        }
+        40% {
+          transform: translate(1px, -1px) rotate(1deg);
+        }
+        50% {
+          transform: translate(-1px, 2px) rotate(-1deg);
+        }
+        60% {
+          transform: translate(-3px, 1px) rotate(0deg);
+        }
+        70% {
+          transform: translate(3px, 1px) rotate(-1deg);
+        }
+        80% {
+          transform: translate(-1px, -1px) rotate(1deg);
+        }
+        90% {
+          transform: translate(1px, 2px) rotate(0deg);
+        }
+        100% {
+          transform: translate(1px, -2px) rotate(-1deg);
+        }
+      }
+
+      .hacker-btn {
+        background: transparent;
+        border: 1px solid #0f0;
+        color: #0f0;
+        padding: 10px 20px;
+        font-family: "Share Tech Mono", monospace;
+        cursor: pointer;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        transition: 0.3s;
+      }
+      .hacker-btn:hover {
+        background: #0f0;
+        color: #000;
+        box-shadow: 0 0 10px #0f0;
+      }
+
+      .btn-group {
+        margin-top: 30px;
+      }
+      .btn-danger {
+        border-color: red;
+        color: red;
+        margin-right: 15px;
+      }
+      .btn-danger:hover {
+        background: red;
+        color: white;
+        box-shadow: 0 0 10px red;
+      }
+
+      /* --- MÀN 3: ROMANTIC (VISUAL) --- */
+      #romantic-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        z-index: 50;
+        color: white;
+        font-family: "Quicksand", sans-serif;
+        transition: opacity 1s; /* Thêm transition để fade out */
+      }
+
+      #heart-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .gallery-container {
+        position: absolute;
+        top: 15%;
+        right: 15%;
+        width: 220px;
+        height: 280px;
+        z-index: 10;
+        border: 5px solid #fff;
+        box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+        transform: rotate(5deg);
+        background: #000;
+      }
+      .gallery-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+      }
+      .gallery-container img.active {
+        opacity: 1;
+      }
+
+      .content-area {
+        position: absolute;
+        bottom: 15%;
+        width: 100%;
+        text-align: center;
+        z-index: 20;
+      }
+      .love-msg {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.2rem;
+        color: #ff4757;
+        text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        margin-bottom: 30px;
+        min-height: 80px;
+      }
+      .action-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .final-btn {
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s;
+      }
+      .btn-yes-final {
+        background: linear-gradient(45deg, #ff4757, #ff6b81);
+        color: white;
+        box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+        animation: pulse 1.5s infinite;
+      }
+      .btn-no-final {
+        background: #fff;
+        color: #333;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .floating-heart {
+        position: absolute;
+        color: #ff4757;
+        opacity: 0.7;
+        animation: float 6s linear infinite;
+        z-index: 2;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+
+      /* --- MÀN 4: HỢP ĐỒNG --- */
+      #contract-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: white;
+        color: #333;
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 350px;
+        text-align: center;
+        z-index: 200;
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.4);
+        border: 4px double #ff4757;
+        font-family: "Quicksand", sans-serif;
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          opacity 1s;
+      }
+      .stamp {
+        border: 3px solid #d63031;
+        color: #d63031;
+        font-weight: bold;
+        padding: 5px 10px;
+        transform: rotate(-15deg) scale(2);
+        opacity: 0;
+        display: inline-block;
+        margin-top: 15px;
+        font-size: 24px;
+        transition: all 0.3s;
+      }
+
+      /* --- MÀN 5: HAPPY ENDING (PHÁO HOA) --- */
+      #fireworks-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 300;
+        pointer-events: none;
+        display: none; /* Ẩn ban đầu */
+      }
+      #final-message {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 301;
+        text-align: center;
+        display: none;
+        width: 100%;
+      }
+      #final-message h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        color: #fff;
+        text-shadow: 0 0 20px #ff4757, 0 0 40px #ff4757;
+        animation: zoomIn 1s ease-out;
+      }
+      @keyframes zoomIn {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bgMusic" loop>
+      <source src="love.mp3" type="audio/mp3" />
+    </audio>
+
+    <!-- MÀN 1 + 2: HACKER & INTERROGATION -->
+    <div id="intro-layer" class="screen-layer">
+      <div id="terminal-box">
+        <div id="terminal-content"></div>
+        <div style="margin-top: 10px">
+          > <span style="animation: blink 1s infinite">_</span>
+        </div>
+        <button id="btn-start" class="hacker-btn" onclick="startHacking()">
+          KHỞI CHẠY HỆ THỐNG
+        </button>
+      </div>
+
+      <div id="interrogation-box" style="display: none; text-align: center">
+        <h1 style="color: red; text-shadow: 0 0 10px red">
+          ⚠ CẢNH BÁO BẢO MẬT ⚠
+        </h1>
+        <p style="font-size: 1.5rem; margin: 20px 0">
+          Xác nhận danh tính:<br />Có phải em là
+          <span style="color: #0f0" id="target-name">...</span> không?
+        </p>
+        <div class="btn-group">
+          <button class="hacker-btn btn-danger" onclick="denied()">
+            KHÔNG PHẢI
+          </button>
+          <button class="hacker-btn" onclick="accepted()">ĐÚNG LÀ EM</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÀN 3: VISUAL -->
+    <div id="romantic-screen">
+      <canvas id="heart-canvas"></canvas>
+      <div class="gallery-container">
+        <img src="anh1.jpg" class="active" />
+        <img src="anh2.jpg" />
+        <img src="anh3.jpg" />
+      </div>
+      <div class="content-area">
+        <div class="love-msg" id="typewriter"></div>
+        <div class="action-buttons">
+          <button class="final-btn btn-yes-final" onclick="showContract()">
+            Đồng ý ❤️
+          </button>
+          <button
+            id="btn-no-move"
+            class="final-btn btn-no-final"
+            onmouseover="moveButton()"
+          >
+            Không :(
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÀN 4: HỢP ĐỒNG -->
+    <div id="contract-modal">
+      <h2 style="color: #ff4757; margin-bottom: 5px">HỢP ĐỒNG TÌNH YÊU</h2>
+      <p style="font-size: 13px; color: #555">
+        Số hiệu: LOVE-2025-FOREVER.\nby HoangDuccuaiem:3
+      </p>
+      <hr style="border: 0; border-top: 1px dashed #ccc" />
+      <p style="text-align: left; font-size: 14px; margin-top: 15px">
+        <b>Bên A (Anh):</b> Chịu trách nhiệm chiều chuộng, mua đồ ăn ngon.<br />
+        <b>Bên B (Em):</b> Chịu trách nhiệm đáng yêu và ở bên cạnh anh nhe
+        :>.<br /><br />
+        <i>Cam kết: Hợp đồng này không có ngày hết hạn!</i>
+      </p>
+      <button
+        class="hacker-btn"
+        style="
+          background: #ff4757;
+          color: white;
+          border: none;
+          margin-top: 10px;
+        "
+        onclick="signContract()"
+      >
+        KÝ TÊN NGAY 🥰
+      </button>
+      <div class="stamp" id="stamp-img">ĐÃ KÝ DUYỆT ❤️</div>
+    </div>
+
+    <!-- MÀN 5: HAPPY ENDING (PHÁO HOA) -->
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="final-message">
+      <h1>⚠ [HỆ THỐNG] :các bạn đã là của nhau! ❤️</h1>
+    </div>
+
+    <script>
+      // --- CONFIG ---
+      const CONFIG = {
+        crushName: "Bé Én",
+        lines: [
+          "Đang kết nối đến trái tim...",
+          "Quét dữ liệu cảm xúc...",
+          "Phát hiện Virus: NỖI_NHỚ.EXE đang lây lan!",
+          "Cảnh báo: Nhịp tim vượt mức cho phép.",
+          "Yêu cầu xác minh chủ sở hữu...",
+        ],
+        loveMessage:
+          "Yến à, anh không giỏi văn, cũng chẳng biết nói lời đường mật.\nNhưng code này sẽ thay lời bằng cả trái tim anh.\nLàm người yêu anh nhé!",
+      };
+
+      const music = document.getElementById("bgMusic");
+      const terminalDiv = document.getElementById("terminal-content");
+
+      // --- LOGIC MÀN 1: HACKER ---
+      function startHacking() {
+        document.getElementById("btn-start").style.display = "none";
+        music.volume = 0.5;
+        music.play().catch(() => {});
+
+        let i = 0;
+        const interval = setInterval(() => {
+          if (i < CONFIG.lines.length) {
+            const div = document.createElement("div");
+            div.className = "command";
+            div.textContent = "> " + CONFIG.lines[i];
+            terminalDiv.appendChild(div);
+            i++;
+          } else {
+            clearInterval(interval);
+            setTimeout(showInterrogation, 1000);
+          }
+        }, 800);
+      }
+
+      // --- LOGIC MÀN 2: THẨM VẤN ---
+      function showInterrogation() {
+        document.getElementById("terminal-box").style.display = "none";
+        const box = document.getElementById("interrogation-box");
+        document.getElementById("target-name").textContent = CONFIG.crushName;
+        box.style.display = "block";
+      }
+
+      function denied() {
+        const body = document.body;
+        body.classList.add("shake");
+        alert(
+          "Hệ thống phát hiện em đang nói dối! Đừng chối nữa :))) dỗi tiếp đấy "
+        );
+        setTimeout(() => body.classList.remove("shake"), 500);
+      }
+
+      function accepted() {
+        document.getElementById("intro-layer").style.opacity = "0";
+        setTimeout(() => {
+          document.getElementById("intro-layer").style.display = "none";
+          document.getElementById("romantic-screen").style.display = "block";
+          initHeartCanvas();
+          startSlideshow();
+          createFloatingHearts();
+          setTimeout(() => typeWriter(CONFIG.loveMessage, 0), 1000);
+        }, 1000);
+      }
+
+      // --- LOGIC MÀN 3: VISUAL ---
+      function typeWriter(text, i) {
+        if (i < text.length) {
+          const char = text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+          document.getElementById("typewriter").innerHTML += char;
+          setTimeout(() => typeWriter(text, i + 1), 70);
+        }
+      }
+
+      function startSlideshow() {
+        const imgs = document.querySelectorAll(".gallery-container img");
+        let current = 0;
+        setInterval(() => {
+          imgs[current].classList.remove("active");
+          current = (current + 1) % imgs.length;
+          imgs[current].classList.add("active");
+        }, 3000);
+      }
+
+      function moveButton() {
+        const btn = document.getElementById("btn-no-move");
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 50);
+        btn.style.position = "fixed";
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+      }
+
+      function createFloatingHearts() {
+        setInterval(() => {
+          const h = document.createElement("div");
+          h.className = "floating-heart";
+          h.innerHTML = "❤️";
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.fontSize = Math.random() * 20 + 10 + "px";
+          h.style.animationDuration = Math.random() * 3 + 2 + "s";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 5000);
+        }, 400);
+      }
+
+      // --- LOGIC MÀN 4: HỢP ĐỒNG ---
+      function showContract() {
+        document.getElementById("contract-modal").style.transform =
+          "translate(-50%, -50%) scale(1)";
+      }
+
+      function signContract() {
+        // 1. Hiện con dấu
+        const stamp = document.getElementById("stamp-img");
+        stamp.style.opacity = "1";
+        stamp.style.transform = "rotate(-15deg) scale(1)";
+
+        // 2. Chờ 1 giây rồi ẩn hợp đồng & bắt đầu đại tiệc
+        setTimeout(() => {
+          // Ẩn hợp đồng và màn hình cũ
+          document.getElementById("contract-modal").style.opacity = "0";
+          document.getElementById("contract-modal").style.pointerEvents =
+            "none";
+          document.getElementById("romantic-screen").style.opacity = "0";
+
+          // 3. Kích hoạt pháo hoa
+          startGrandFinale();
+        }, 1500);
+      }
+
+      // --- LOGIC MÀN 5: ĐẠI TIỆC PHÁO HOA (Fireworks) ---
+      function startGrandFinale() {
+        const canvas = document.getElementById("fireworks-canvas");
+        const msg = document.getElementById("final-message");
+        canvas.style.display = "block";
+        msg.style.display = "block";
+
+        // Tăng âm lượng nhạc nếu cần
+        if (music) music.volume = 1.0;
+
+        // Logic Pháo hoa
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let fireworks = [];
+        let particles = [];
+
+        function loop() {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.1)"; // Tạo vệt mờ đuôi pháo
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.globalCompositeOperation = "lighter";
+
+          // Tạo pháo hoa mới ngẫu nhiên
+          if (Math.random() < 0.05) {
+            fireworks.push({
+              x: Math.random() * canvas.width,
+              y: canvas.height,
+              tx: Math.random() * canvas.width,
+              ty: (Math.random() * canvas.height) / 2, // Nổ ở nửa trên
+              color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+            });
+          }
+
+          // Vẽ tên lửa bay lên
+          fireworks.forEach((f, i) => {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = f.color;
+            ctx.fill();
+
+            // Di chuyển
+            f.x += (f.tx - f.x) * 0.05;
+            f.y += (f.ty - f.y) * 0.05;
+
+            // Kiểm tra khoảng cách để nổ
+            const dist = Math.hypot(f.tx - f.x, f.ty - f.y);
+            if (dist < 10) {
+              createParticles(f.x, f.y, f.color);
+              fireworks.splice(i, 1);
+            }
+          });
+
+          // Vẽ hạt nổ
+          particles.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05; // Trọng lực
+            p.alpha -= 0.01;
+
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (p.alpha <= 0) particles.splice(i, 1);
+          });
+
+          requestAnimationFrame(loop);
+        }
+
+        function createParticles(x, y, color) {
+          for (let i = 0; i < 50; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5 + 2;
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              color: color,
+              alpha: 1,
+            });
+          }
+        }
+
+        loop();
+      }
+
+      // --- LOGIC HEART CANVAS ---
+      function initHeartCanvas() {
+        const canvas = document.getElementById("heart-canvas");
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.onresize = () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        };
+
+        const particles = [];
+        const amount = 600;
+
+        function heartPos(t) {
+          const x = 16 * Math.pow(Math.sin(t), 3);
+          const y = -(
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t)
+          );
+          return { x, y };
+        }
+
+        for (let i = 0; i < amount; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const pos = heartPos(t);
+          particles.push({
+            originX: pos.x,
+            originY: pos.y,
+            x: pos.x,
+            y: pos.y,
+            size: Math.random() * 2 + 1,
+            color: `rgba(255, ${Math.floor(Math.random() * 100)}, ${Math.floor(
+              Math.random() * 100
+            )}, 0.8)`,
+          });
+        }
+
+        function animate() {
+          // Nếu màn hình pháo hoa đang hiện thì dừng vẽ tim để tiết kiệm hiệu năng
+          if (
+            document.getElementById("fireworks-canvas").style.display ===
+            "block"
+          )
+            return;
+
+          ctx.clearRect(0, 0, width, height);
+          ctx.save();
+          ctx.translate(width / 2, height / 2 - 20);
+          const beat =
+            1 +
+            Math.sin(Date.now() * 0.003) * 0.1 +
+            Math.sin(Date.now() * 0.01) * 0.05;
+          const scale = 12 * beat;
+
+          particles.forEach((p) => {
+            const tx = p.originX * scale;
+            const ty = p.originY * scale;
+            p.x += (tx - p.x) * 0.1;
+            p.y += (ty - p.y) * 0.1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+          });
+          ctx.restore();
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+    </script>
+  </body>
+</html>
